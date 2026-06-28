@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infrastructure: Zero Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ====== START SCREEN ====== -->
+    <section id="screen-start" class="screen active">
+      <div class="start-box">
+        <div class="logo">
+          <span class="logo-mark">⌁</span>
+          <div>
+            <h1>INFRASTRUCTURE</h1>
+            <h2>ZERO&nbsp;DAY</h2>
+          </div>
+        </div>
+        <p class="tagline">
+          Դու նոր նշանակված IT ղեկավարն ես «խելացի քաղաքի» համար։
+          Պահպանի՛ր ենթակառուցվածքը կենդանի, գտի՛ր հարձակումների արմատը,
+          կառավարի՛ր բյուջեն և վերապրի՛ր։
+        </p>
+
+        <div class="start-fields">
+          <label>
+            Աշխարհի սերմ (seed)
+            <input id="seed-input" type="text" placeholder="պատահական" autocomplete="off" />
+          </label>
+          <label>
+            Դժվարություն
+            <select id="difficulty-input">
+              <option value="easy">Հանգիստ (Junior)</option>
+              <option value="normal" selected>Նորմալ (SysAdmin)</option>
+              <option value="hard">Դժվար (CISO)</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="btn-new-game" class="btn btn-primary btn-big">▶ Սկսել նոր աշխարհ</button>
+
+        <details class="how-to">
+          <summary>Ինչպե՞ս խաղալ</summary>
+          <ul>
+            <li><b>Ժամացույց.</b> «Հաջորդ ժամ» կոճակը առաջ է տանում ժամանակը։ Ինցիդենտները հայտնվում են պատահական։</li>
+            <li><b>Դետեկտիվ.</b> Ինցիդենտի իրական պատճառը թաքնված է։ Գործարկի՛ր դիագնոստիկա՝ ապացույցներ հավաքելու համար։</li>
+            <li><b>Վերականգնում.</b> Ընտրի՛ր ճիշտ լուծումը։ Սխալ լուծումը վատացնում է վիճակը։</li>
+            <li><b>Բիզնես.</b> Աշխատող ծառայությունները բերում են եկամուտ։ Ներդրի՛ր արդիականացման և թիմի մեջ։</li>
+            <li><b>Նպատակ.</b> Վերապրի՛ր բոլոր օրերը՝ առանց սնանկության և քաղաքացիների վստահությունը զրո դարձնելու։</li>
+          </ul>
+        </details>
+      </div>
+      <footer class="start-footer">Procedurally generated · ոչ մի աշխարհ չի կրկնվում</footer>
+    </section>
+
+    <!-- ====== GAME SCREEN ====== -->
+    <section id="screen-game" class="screen">
+      <header class="topbar">
+        <div class="brand">⌁ ZERO&nbsp;DAY <span id="seed-label" class="seed-label"></span></div>
+        <div class="stats" id="stat-bar"></div>
+        <div class="topbar-actions">
+          <button id="btn-next-hour" class="btn btn-advance">Հաջորդ ժամ ▶</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <div class="col col-services">
+          <h3 class="col-title">Քաղաքի ծառայություններ</h3>
+          <div id="services-list" class="services-list"></div>
+        </div>
+
+        <div class="col col-center">
+          <h3 class="col-title">Ակտիվ ինցիդենտներ <span id="incident-count" class="badge">0</span></h3>
+          <div id="incidents-list" class="incidents-list"></div>
+        </div>
+
+        <div class="col col-side">
+          <div class="tabs">
+            <button class="tab active" data-tab="manage">Կառավարում</button>
+            <button class="tab" data-tab="log">Մատյան</button>
+          </div>
+          <div id="tab-manage" class="tab-panel active"></div>
+          <div id="tab-log" class="tab-panel">
+            <div id="event-log" class="event-log"></div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ====== INCIDENT MODAL ====== -->
+    <div id="modal-incident" class="modal-overlay">
+      <div class="modal" id="incident-modal-body"></div>
+    </div>
+
+    <!-- ====== GAME OVER MODAL ====== -->
+    <div id="modal-end" class="modal-overlay">
+      <div class="modal" id="end-modal-body"></div>
+    </div>
+
+    <!-- ====== TOASTS ====== -->
+    <div id="toasts" class="toasts"></div>
+  </div>
+
+  <script src="js/rng.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/scenario.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
